@@ -1,0 +1,20 @@
+<% layout('layout') -%>
+
+<div style="display: flex; justify-content: center; align-items: center; height: 90vh; background-color: #f7f7f7;">
+  <form action="/add" method="POST" style="display: flex; flex-direction: column; gap: 15px; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); width: 100%; max-width: 400px;">
+    
+    <label style="font-weight: bold; font-size: 16px; color: black;">Title:</label>
+    <input type="text" name="title" required style="padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px;" />
+
+    <label style="font-weight: bold; font-size: 16px; color: black;">Amount:</label>
+    <input type="number" name="amount" required style="padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px;" />
+
+    <label style="font-weight: bold; font-size: 16px; color: black;">Category:</label>
+    <input type="text" name="category" required style="padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px;" />
+
+    <label style="font-weight: bold; font-size: 16px; color: black;">Date:</label>
+    <input type="date" name="date" required style="padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px;" />
+
+    <button type="submit" style="padding: 12px; font-size: 16px; background-color: #00a86b; color: white; border: none; border-radius: 6px; cursor: pointer;">Add Expense</button>
+  </form>
+</div>

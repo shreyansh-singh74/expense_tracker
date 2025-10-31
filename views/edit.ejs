@@ -1,0 +1,59 @@
+<% layout('layout') -%>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Expense</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f5f5f5; margin: 0; padding: 0;">
+  <div style="max-width: 500px; margin: 60px auto; background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+    <h1 style="text-align: center; color: #333;">Edit Expense</h1>
+    
+    <form action="/edit/<%= expense._id %>" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+      
+      <label for="title" style="font-weight: bold; color: black;">Title:</label>
+      <input 
+        type="text" 
+        name="title" 
+        value="<%= expense.title %>" 
+        required 
+        style="padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px;"
+      />
+
+      <label for="amount" style="font-weight: bold; color: black;">Amount:</label>
+      <input 
+        type="number" 
+        name="amount" 
+        value="<%= expense.amount %>" 
+        required 
+        style="padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px;"
+      />
+
+      <label for="category" style="font-weight: bold; color: black;">Category:</label>
+      <input 
+        type="text" 
+        name="category" 
+        value="<%= expense.category %>" 
+        required 
+        style="padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px;"
+      />
+
+      <label for="date" style="font-weight: bold; color: black;">Date:</label>
+      <input 
+        type="date" 
+        name="date" 
+        value="<%= expense.date.toISOString().split('T')[0] %>" 
+        required 
+        style="padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px;"
+      />
+
+      <button 
+        type="submit" 
+        style="padding: 12px; background-color: #28a745; color: white; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.3s ease;"
+      >
+        Update
+      </button>
+    </form>
+  </div>
+</body>
+</html>

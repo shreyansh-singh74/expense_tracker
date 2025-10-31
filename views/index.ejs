@@ -1,0 +1,36 @@
+<% layout('layout') -%>
+
+<div class="container">
+  <h1>Expense Tracker 💸</h1>
+  <h2>Total Spent: ₹<%= total %></h2>
+
+  <a href="/add" class="add-btn">➕ Add New Expense</a>
+
+
+
+  <hr>
+
+  <ul class="expense-list">
+    <% expenses.forEach(exp => { %>
+      <li>
+        <div class="expense-card">
+          <div class="info">
+            <strong><%= exp.title %></strong><br>
+            ₹<%= exp.amount %> | <%= exp.category %> | <%= exp.date.toDateString() %>
+          </div>
+          <div class="actions">
+            <a href="/edit/<%= exp._id %>" class="edit-btn">✏️</a>
+            <form action="/delete/<%= exp._id %>" method="POST" style="display:inline;">
+              <button type="submit" class="delete-btn">🗑️</button>
+            </form>
+          </div>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+</div>
+
+
+<button id="toggleDarkMode" class="dark-toggle">
+  <span id="modeIcon">🌙</span>
+</button>
